@@ -11,10 +11,10 @@ Ya sabés qué es un <a href="../../GLOSARIO.md#log" target="_blank">log</a>. Ah
 
 **🎯 Objetivos del módulo**
 
--   Distinguir logs de Seguridad, Aplicación, Sistema y <a href="../../GLOSARIO.md#auditoria" target="_blank">Auditoría</a>.
--   Ubicar cada tipo en Windows y en Linux.
--   Saber qué buscar en cada uno durante una investigación.
--   Evitar el error L1: buscar autenticación en el log equivocado.
+- Distinguir logs de Seguridad, Aplicación, Sistema y <a href="../../GLOSARIO.md#auditoria" target="_blank">Auditoría</a>.
+- Ubicar cada tipo en Windows y en Linux.
+- Saber qué buscar en cada uno durante una investigación.
+- Evitar el error L1: buscar autenticación en el log equivocado.
 
 ---
 
@@ -52,12 +52,12 @@ En un incidente necesitás los cuatro, pero cada uno responde algo distinto.
 
 **3. Tabla maestra**
 
-| **Tipo** | **Pregunta que responde** | **Windows** | **Linux** |
-| :--- | :--- | :--- | :--- |
-| Seguridad | ¿Quién se autenticó? | Security (<a href="../../GLOSARIO.md#4624" target="_blank">4624</a>/<a href="../../GLOSARIO.md#4625" target="_blank">4625</a>/4720) | `/var/log/auth.log`, `/var/log/secure` |
-| Sistema | ¿El equipo está sano? | System (<a href="../../GLOSARIO.md#7045" target="_blank">7045</a>, errores) | `/var/log/syslog`, `/var/log/messages`, `journalctl` |
-| Aplicación | ¿Qué hizo el programa? | Application, IIS, Defender | `/var/log/apache2/`, `/var/log/nginx/`, `/var/log/dpkg.log` |
-| Auditoría | ¿Puedo probarlo? | Security + <a href="../../GLOSARIO.md#1102" target="_blank">1102</a>, <a href="../../GLOSARIO.md#gpo" target="_blank">GPO</a> de auditoría | `auditd`, `sudo` en auth.log |
+| **Tipo**   | **Pregunta que responde** | **Windows**                                                                                                                                | **Linux**                                                   |
+|:---------- |:------------------------- |:------------------------------------------------------------------------------------------------------------------------------------------ |:----------------------------------------------------------- |
+| Seguridad  | ¿Quién se autenticó?      | Security (<a href="../../GLOSARIO.md#4624" target="_blank">4624</a>/<a href="../../GLOSARIO.md#4625" target="_blank">4625</a>/4720)        | `/var/log/auth.log`, `/var/log/secure`                      |
+| Sistema    | ¿El equipo está sano?     | System (<a href="../../GLOSARIO.md#7045" target="_blank">7045</a>, errores)                                                                | `/var/log/syslog`, `/var/log/messages`, `journalctl`        |
+| Aplicación | ¿Qué hizo el programa?    | Application, IIS, Defender                                                                                                                 | `/var/log/apache2/`, `/var/log/nginx/`, `/var/log/dpkg.log` |
+| Auditoría  | ¿Puedo probarlo?          | Security + <a href="../../GLOSARIO.md#1102" target="_blank">1102</a>, <a href="../../GLOSARIO.md#gpo" target="_blank">GPO</a> de auditoría | `auditd`, `sudo` en auth.log                                |
 
 **4. Seguridad en detalle**
 
@@ -149,14 +149,14 @@ WINDOWS
 
 **🧩 Conceptos clave para memorizar**
 
-| **Concepto** | **Debes recordar** |
-| :--- | :--- |
-| Seguridad | Autenticación y permisos. |
-| Sistema | Servicios, arranque, errores. |
-| Aplicación | Peticiones y errores de programas. |
-| Auditoría | Completitud + timestamp + no repudio. |
-| auth.log / secure | Según Debian o Red Hat. |
-| 4720 / useradd | Creación de cuenta = persistencia posible. |
+| **Concepto**      | **Debes recordar**                         |
+|:----------------- |:------------------------------------------ |
+| Seguridad         | Autenticación y permisos.                  |
+| Sistema           | Servicios, arranque, errores.              |
+| Aplicación        | Peticiones y errores de programas.         |
+| Auditoría         | Completitud + timestamp + no repudio.      |
+| auth.log / secure | Según Debian o Red Hat.                    |
+| 4720 / useradd    | Creación de cuenta = persistencia posible. |
 
 **🎓 Consejo como tu instructor de SOC**
 
@@ -277,20 +277,20 @@ Hueco de 2 horas + Event 1102 sugiere:
 
 **🏆 Resultado**
 
-| **Correctas** | **Nivel** |
-| :--- | :--- |
-| **10/10** | ⭐ Excelente. |
-| **8–9/10** | 🟢 Muy buen nivel. |
-| **6–7/10** | 🟡 Buen progreso. |
-| **4–5/10** | 🟠 Repasar tipos. |
-| **0–3/10** | 🔴 Volver a estudiar. |
+| **Correctas** | **Nivel**             |
+|:------------- |:--------------------- |
+| **10/10**     | ⭐ Excelente.          |
+| **8–9/10**    | 🟢 Muy buen nivel.    |
+| **6–7/10**    | 🟡 Buen progreso.     |
+| **4–5/10**    | 🟠 Repasar tipos.     |
+| **0–3/10**    | 🔴 Volver a estudiar. |
 
 **📍 Progreso — Semana 5**
 
--   ✅ **Módulo 30 — ¿Qué es un log?**
--   ✅ **Módulo 31 — Tipos de logs**
--   ⚪ Módulo 32 — Event Log de Windows (vista SOC)
--   ⚪ Módulo 33 — Syslog en Linux
--   ⚪ Módulo 34 — Anatomía de un log raw
--   ⚪ Módulo 35 — Fuerza bruta y logins inusuales
--   ⚪ Módulo 36 — Usuarios admin, persistencia e investigación
+- ✅ **Módulo 30 — ¿Qué es un log?**
+- ✅ **Módulo 31 — Tipos de logs**
+- ⚪ Módulo 32 — Event Log de Windows (vista SOC)
+- ⚪ Módulo 33 — Syslog en Linux
+- ⚪ Módulo 34 — Anatomía de un log raw
+- ⚪ Módulo 35 — Fuerza bruta y logins inusuales
+- ⚪ Módulo 36 — Usuarios admin, persistencia e investigación
